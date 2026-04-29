@@ -4,24 +4,39 @@
     "en": "Luxe Store"
   },
   "version": "1.0.0",
-  "author": "Luxe Store",
   "author_email": "support@luxestore.com",
-  "description": "ثيم متجر فاخر عصري مع دعم كامل للعربية والـ RTL",
-  "preview": "https://preview.luxestore.com",
   "repository": "https://github.com/SallaApp/theme-raed",
+  "support_url": "https://salla.dev",
+  "preview": "https://preview.luxestore.com",
+  "description": {
+    "ar": "ثيم متجر فاخر عصري مع دعم كامل للعربية والـ RTL",
+    "en": "A luxury modern store theme with full Arabic and RTL support"
+  },
 
   "features": [
     "mega-menu",
     "color",
     "fonts",
     "breadcrumb",
-    "social-login",
+    "unite-cards-height",
     "wishlist",
+    "social-login",
     "product-search",
     "product-rating",
     "product-labels",
     "product-brands",
-    "filters"
+    "filters",
+    "component-featured-products",
+    "component-fixed-banner",
+    "component-fixed-products",
+    "component-products-slider",
+    "component-photos-slider",
+    "component-parallax-background",
+    "component-testimonials",
+    "component-square-photos",
+    "component-store-features",
+    "component-youtube",
+    "menu-images"
   ],
 
   "settings": [
@@ -61,7 +76,7 @@
       "type": "string",
       "label": "نص الشريط الإعلاني",
       "format": "text",
-      "value": "🎉 شحن مجاني للطلبات فوق 200 ريال"
+      "value": "شحن مجاني للطلبات فوق 200 ريال"
     },
     {
       "id": "luxe_hero_title",
@@ -110,7 +125,7 @@
       "type": "string",
       "label": "تاريخ انتهاء العرض (ISO 8601)",
       "format": "text",
-      "value": "2025-12-31T23:59:59"
+      "value": "2026-12-31T23:59:59"
     },
     {
       "id": "luxe_whatsapp_number",
@@ -130,7 +145,7 @@
 
   "components": [
     {
-      "key": "hero-slider",
+      "key": "256f0ba4-9386-4f27-9c56-c9a2935165e3",
       "title": { "ar": "سلايدر صور (محسن)", "en": "Enhanced Hero Slider" },
       "icon": "sicon-image-carousel",
       "path": "home.enhanced-slider",
@@ -138,21 +153,34 @@
         {
           "id": "slides",
           "type": "collection",
+          "format": "collection",
           "label": "الشرائح",
           "item_label": "شريحة",
           "value": [
-            { "slides.title": "أهلاً بك في متجرنا", "slides.description": "اكتشف مجموعتنا الجديدة", "slides.image": "" }
+            {
+              "slides.title": "أهلاً بك في متجرنا",
+              "slides.description": "اكتشف مجموعتنا الجديدة",
+              "slides.image": "",
+              "slides.without_overlay": false
+            }
           ],
           "fields": [
             { "id": "slides.image", "type": "string", "format": "image", "label": "الصورة" },
             { "id": "slides.title", "type": "string", "format": "text", "label": "العنوان" },
-            { "id": "slides.description", "type": "string", "format": "textarea", "label": "الوصف" }
+            { "id": "slides.description", "type": "string", "format": "textarea", "label": "الوصف" },
+            {
+              "id": "slides.without_overlay",
+              "type": "boolean",
+              "format": "switch",
+              "label": "إزالة طبقة التعتم",
+              "value": false
+            }
           ]
         }
       ]
     },
     {
-      "key": "quick-links",
+      "key": "24e2ebe7-3aed-4c1c-a24c-58823df1ede6",
       "title": { "ar": "روابط سريعة", "en": "Quick Links" },
       "icon": "sicon-layout-grid-rearrange",
       "path": "home.main-links",
@@ -161,6 +189,7 @@
         {
           "id": "links",
           "type": "collection",
+          "format": "collection",
           "label": "الروابط",
           "fields": [
             { "id": "links.title", "type": "string", "format": "text", "label": "النص" },
@@ -171,7 +200,7 @@
       ]
     },
     {
-      "key": "products-with-bg",
+      "key": "2d5d5a2e-9f98-4d10-ad3e-d51ff65bd08e",
       "title": { "ar": "منتجات مع خلفية", "en": "Products with Background" },
       "icon": "sicon-list-play",
       "path": "home.slider-products-with-header",
@@ -183,7 +212,7 @@
       ]
     },
     {
-      "key": "brands-section",
+      "key": "392fa303-9e5c-42c0-affc-cfaa72dc6bb2",
       "title": { "ar": "الماركات التجارية", "en": "Brands" },
       "icon": "sicon-award-ribbon",
       "path": "home.brands",
@@ -193,7 +222,7 @@
       ]
     },
     {
-      "key": "custom-testimonials",
+      "key": "9a2f300e-01f7-4d4e-9795-00a9130fcfee",
       "title": { "ar": "آراء العملاء", "en": "Testimonials" },
       "icon": "sicon-chat-bubbles",
       "path": "home.custom-testimonials",
@@ -201,6 +230,7 @@
         {
           "id": "items",
           "type": "collection",
+          "format": "collection",
           "label": "الآراء",
           "fields": [
             { "id": "items.name", "type": "string", "format": "text", "label": "الاسم" },
@@ -212,7 +242,7 @@
       ]
     },
     {
-      "key": "store-features",
+      "key": "05bfaf55-992a-4a99-8556-2585acb4e935",
       "title": { "ar": "مميزات المتجر", "en": "Store Features" },
       "icon": "sicon-check-circle",
       "path": "home.store-features",
@@ -220,6 +250,7 @@
         {
           "id": "items",
           "type": "collection",
+          "format": "collection",
           "label": "المميزات",
           "fields": [
             { "id": "items.title", "type": "string", "format": "text", "label": "العنوان" },
@@ -230,7 +261,7 @@
       ]
     },
     {
-      "key": "youtube-video",
+      "key": "9f3b8faa-f937-4e0c-9c3e-59ab13da87a2",
       "title": { "ar": "فيديو يوتيوب", "en": "YouTube Video" },
       "icon": "sicon-video",
       "path": "home.youtube",
@@ -239,7 +270,7 @@
       ]
     },
     {
-      "key": "parallax-banner",
+      "key": "73ab0a5e-5b47-4d5b-87df-87c18ced0956",
       "title": { "ar": "بانر بارالاكس", "en": "Parallax Banner" },
       "icon": "sicon-image",
       "path": "home.parallax-background",
