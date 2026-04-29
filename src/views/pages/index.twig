@@ -1,0 +1,283 @@
+{% extends 'layouts.master' %}
+
+{% block content %}
+
+<!-- ① HERO SECTION -->
+<section class="hero" style="background-image: url('{{ theme.settings.get('luxe_hero_image', 'https://images.unsplash.com/photo-1541976844346-f18aeac57b06?auto=format&fit=crop&q=80&w=1920') }}')">
+  <div class="hero-content">
+    <h1>{{ theme.settings.get('luxe_hero_title') }}</h1>
+    <p>{{ theme.settings.get('luxe_hero_subtitle') }}</p>
+    <div class="hero-btns">
+      <a href="{{ theme.settings.get('luxe_hero_cta_url') }}" class="btn btn--primary">{{ theme.settings.get('luxe_hero_cta_text') }}</a>
+      <a href="/store" class="btn btn--secondary">اكتشف المزيد</a>
+    </div>
+  </div>
+  
+  <!-- Floating decorative shapes -->
+  <div class="hero-shape shape-1"></div>
+  <div class="hero-shape shape-2"></div>
+</section>
+
+<!-- ② FEATURED CATEGORIES -->
+<section class="featured-categories container">
+  <div class="section-title">
+    <h2>تسوق حسب الفئة</h2>
+  </div>
+  <div class="categories-grid">
+    {% for category in categories | slice(0, 8) %}
+      <a href="{{ category.url }}" class="category-card" data-reveal>
+        <div class="category-card__image">
+          <img loading="lazy" src="{{ category.image.url }}" alt="{{ category.name }}">
+        </div>
+        <span class="category-card__name">{{ category.name }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ③ FEATURED PRODUCTS -->
+<section class="featured-products container">
+  <div class="section-title">
+    <h2>منتجاتنا المختارة</h2>
+    <p>أرقى التشكيلات التي تناسب ذوقك الرفيع</p>
+  </div>
+  
+  <div class="products-grid">
+    {% for product in products | slice(0, 8) %}
+      {% component 'product-card.product-card' with { product: product } %}
+    {% endfor %}
+  </div>
+
+  <div class="text-center mt-12">
+    <a href="/store" class="btn btn--secondary">{{ 'general.show_more' | trans }}</a>
+  </div>
+</section>
+
+<!-- ④ FLASH SALE (conditional) -->
+{% if theme.settings.get('luxe_show_flash_sale') %}
+<section class="flash-sale">
+  <div class="container">
+    <div class="flash-header">
+      <div class="flash-info">
+        <h2>عروض سريعة 🔥</h2>
+        <p>لا تفوت الفرصة، العروض تنتهي قريباً!</p>
+      </div>
+      <div id="flashCountdown" data-end="{{ theme.settings.get('luxe_flash_sale_end') }}">
+        <div class="countdown-box"><span class="countdown-value" id="days">00</span><span class="countdown-label">يوم</span></div>
+        <div class="countdown-box"><span class="countdown-value" id="hours">00</span><span class="countdown-label">ساعة</span></div>
+        <div class="countdown-box"><span class="countdown-value" id="minutes">00</span><span class="countdown-label">دقيقة</span></div>
+        <div class="countdown-box"><span class="countdown-value" id="seconds">00</span><span class="countdown-label">ثانية</span></div>
+      </div>
+    </div>
+
+    <div class="products-grid">
+      {% for product in products | slice(0, 4) %}
+        {% component 'product-card.product-card' with { product: product } %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ⑤ BRANDS CAROUSEL -->
+<section class="brands-section container">
+  <div class="section-title">
+    <h2>أفضل الماركات العالمية</h2>
+  </div>
+  <div class="brands-carousel" id="brandsCarousel">
+    <div class="brands-track">
+      {% for brand in brands %}
+        <div class="brand-item">
+          <img loading="lazy" src="{{ brand.logo }}" alt="{{ brand.name }}">
+        </div>
+      {% endfor %}
+      {# Duplicate for infinite loop #}
+      {% for brand in brands %}
+        <div class="brand-item">
+          <img loading="lazy" src="{{ brand.logo }}" alt="{{ brand.name }}">
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ TRUST BADGES -->
+<section class="trust-badges">
+  <div class="container badges-grid">
+    <div class="badge-item">
+      <div class="badge-icon">🚚</div>
+      <div class="badge-text">
+        <h4>شحن مجاني</h4>
+        <p>للطلبات فوق 200 ريال</p>
+      </div>
+    </div>
+    <div class="badge-item">
+      <div class="badge-icon">🔄</div>
+      <div class="badge-text">
+        <h4>إرجاع سهل</h4>
+        <p>خلال 30 يوماً</p>
+      </div>
+    </div>
+    <div class="badge-item">
+      <div class="badge-icon">🛡️</div>
+      <div class="badge-text">
+        <h4>دفع آمن</h4>
+        <p>تشفير بيانات 100%</p>
+      </div>
+    </div>
+    <div class="badge-item">
+      <div class="badge-icon">💬</div>
+      <div class="badge-text">
+        <h4>دعم فني</h4>
+        <p>متوفر على مدار الساعة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑦ TESTIMONIALS -->
+<section class="testimonials container">
+  <div class="section-title">
+    <h2>ماذا يقول عملاؤنا</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card glass-card">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>"تجربة تسوق رائعة، المنتجات وصلت في وقت قياسي والجودة مذهلة."</p>
+      <div class="user-info">
+        <strong>سارة أحمد</strong>
+      </div>
+    </div>
+    <div class="testimonial-card glass-card">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>"أفضل متجر تعاملت معه، خدمة العملاء جداً متعاونة والأسعار منافسة."</p>
+      <div class="user-info">
+        <strong>محمد العتيبي</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑧ NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="container newsletter-box glass-card">
+    <h2>انضم إلى عائلة Luxe Store</h2>
+    <p>كن أول من يعرف عن مجموعاتنا الحصرية والعروض الخاصة</p>
+    <salla-newsletter></salla-newsletter>
+  </div>
+</section>
+
+<!-- ⑨ DYNAMIC COMPONENTS (Salla Theme Builder) -->
+{% for component in page.components %}
+    {% component component.path with { component: component, position: loop.index0 } %}
+{% endfor %}
+
+<!-- ⑩ RECENTLY VIEWED -->
+<section class="recently-viewed container" id="recentlyViewedSection" style="display:none;">
+  <div class="section-title">
+    <h2>شاهدتها مؤخراً</h2>
+  </div>
+  <div class="products-grid" id="recentlyViewedContainer">
+    <!-- Populated by theme.js -->
+  </div>
+</section>
+
+<style>
+.hero-shape {
+  position: absolute;
+  background: var(--glass-bg);
+  backdrop-filter: blur(5px);
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  z-index: 0;
+  animation: float 10s infinite ease-in-out;
+}
+.shape-1 { width: 200px; height: 200px; top: 10%; left: 5%; }
+.shape-2 { width: 150px; height: 150px; bottom: 15%; right: 10%; animation-delay: -2s; }
+
+.mt-12 { margin-top: var(--space-12); }
+.text-center { text-align: center; }
+
+.brands-carousel {
+  overflow: hidden;
+  padding: var(--space-8) 0;
+}
+.brands-track {
+  display: flex;
+  gap: var(--space-12);
+  width: max-content;
+  animation: scrollBrands 30s linear infinite;
+}
+.brand-item img {
+  height: 60px;
+  filter: grayscale(1);
+  opacity: 0.6;
+  transition: 0.3s;
+}
+.brand-item img:hover {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+@keyframes scrollBrands {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - var(--space-6))); }
+}
+
+.trust-badges {
+  background-color: var(--color-white);
+  padding: var(--space-12) 0;
+  margin: var(--space-20) 0;
+}
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-8);
+}
+.badge-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.badge-icon {
+  font-size: 2.5rem;
+}
+.badge-text h4 {
+  font-size: var(--font-size-base);
+  margin-block-end: var(--space-1);
+}
+.badge-text p {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-6);
+}
+.testimonial-card {
+  padding: var(--space-8);
+}
+.testimonial-card p {
+  font-style: italic;
+  margin: var(--space-4) 0;
+}
+
+.newsletter-section {
+  padding: var(--space-20) 0;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  color: var(--color-white);
+  text-align: center;
+}
+.newsletter-box {
+  padding: var(--space-12);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+</style>
+
+{% endblock %}

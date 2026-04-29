@@ -1,0 +1,255 @@
+{
+  "name": {
+    "ar": "Luxe Store",
+    "en": "Luxe Store"
+  },
+  "version": "1.0.0",
+  "author": "Luxe Store",
+  "author_email": "support@luxestore.com",
+  "description": "ثيم متجر فاخر عصري مع دعم كامل للعربية والـ RTL",
+  "preview": "https://preview.luxestore.com",
+  "repository": "https://github.com/SallaApp/theme-raed",
+
+  "features": [
+    "mega-menu",
+    "color",
+    "fonts",
+    "breadcrumb",
+    "social-login",
+    "wishlist",
+    "product-search",
+    "product-rating",
+    "product-labels",
+    "product-brands",
+    "filters"
+  ],
+
+  "settings": [
+    {
+      "type": "static",
+      "format": "title",
+      "id": "luxe-section-title",
+      "value": "<div class='rounded-lg' style='background-color:#0A0F2C;color:#fff;padding:12px;text-align:center;font-weight:bold'>Luxe Store — إعدادات التصميم</div>",
+      "variant": "h6"
+    },
+    {
+      "id": "luxe_primary_color",
+      "type": "color",
+      "label": "اللون الرئيسي",
+      "value": "#0A0F2C"
+    },
+    {
+      "id": "luxe_accent_color",
+      "type": "color",
+      "label": "لون التمييز الذهبي",
+      "value": "#C9A84C"
+    },
+    {
+      "type": "static",
+      "id": "static-line1",
+      "format": "line"
+    },
+    {
+      "id": "luxe_show_topbar",
+      "type": "boolean",
+      "format": "switch",
+      "label": "إظهار الشريط الإعلاني العلوي",
+      "value": true
+    },
+    {
+      "id": "luxe_topbar_text",
+      "type": "string",
+      "label": "نص الشريط الإعلاني",
+      "format": "text",
+      "value": "🎉 شحن مجاني للطلبات فوق 200 ريال"
+    },
+    {
+      "id": "luxe_hero_title",
+      "type": "string",
+      "label": "عنوان البانر الرئيسي",
+      "format": "text",
+      "value": "اكتشف أحدث التشكيلات"
+    },
+    {
+      "id": "luxe_hero_subtitle",
+      "type": "string",
+      "label": "النص الفرعي للبانر",
+      "format": "textarea",
+      "value": "تسوق بأفضل الأسعار مع ضمان الجودة"
+    },
+    {
+      "id": "luxe_hero_image",
+      "type": "string",
+      "label": "صورة البانر الرئيسي (رابط)",
+      "format": "image",
+      "value": ""
+    },
+    {
+      "id": "luxe_hero_cta_text",
+      "type": "string",
+      "label": "نص زر البانر",
+      "format": "text",
+      "value": "تسوق الآن"
+    },
+    {
+      "id": "luxe_hero_cta_url",
+      "type": "string",
+      "label": "رابط زر البانر",
+      "format": "text",
+      "value": "/store"
+    },
+    {
+      "id": "luxe_show_flash_sale",
+      "type": "boolean",
+      "format": "switch",
+      "label": "إظهار قسم العروض السريعة",
+      "value": true
+    },
+    {
+      "id": "luxe_flash_sale_end",
+      "type": "string",
+      "label": "تاريخ انتهاء العرض (ISO 8601)",
+      "format": "text",
+      "value": "2025-12-31T23:59:59"
+    },
+    {
+      "id": "luxe_whatsapp_number",
+      "type": "string",
+      "label": "رقم واتساب (مع كود الدولة)",
+      "format": "text",
+      "value": "966500000000"
+    },
+    {
+      "id": "luxe_whatsapp_message",
+      "type": "string",
+      "label": "رسالة واتساب الافتراضية",
+      "format": "textarea",
+      "value": "مرحباً، أريد الاستفسار عن منتج"
+    }
+  ],
+
+  "components": [
+    {
+      "key": "hero-slider",
+      "title": { "ar": "سلايدر صور (محسن)", "en": "Enhanced Hero Slider" },
+      "icon": "sicon-image-carousel",
+      "path": "home.enhanced-slider",
+      "fields": [
+        {
+          "id": "slides",
+          "type": "collection",
+          "label": "الشرائح",
+          "item_label": "شريحة",
+          "value": [
+            { "slides.title": "أهلاً بك في متجرنا", "slides.description": "اكتشف مجموعتنا الجديدة", "slides.image": "" }
+          ],
+          "fields": [
+            { "id": "slides.image", "type": "string", "format": "image", "label": "الصورة" },
+            { "id": "slides.title", "type": "string", "format": "text", "label": "العنوان" },
+            { "id": "slides.description", "type": "string", "format": "textarea", "label": "الوصف" }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "quick-links",
+      "title": { "ar": "روابط سريعة", "en": "Quick Links" },
+      "icon": "sicon-layout-grid-rearrange",
+      "path": "home.main-links",
+      "fields": [
+        { "id": "title", "type": "string", "format": "text", "label": "عنوان القسم" },
+        {
+          "id": "links",
+          "type": "collection",
+          "label": "الروابط",
+          "fields": [
+            { "id": "links.title", "type": "string", "format": "text", "label": "النص" },
+            { "id": "links.url", "type": "string", "format": "text", "label": "الرابط" },
+            { "id": "links.icon", "type": "string", "format": "icon", "label": "الأيقونة" }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "products-with-bg",
+      "title": { "ar": "منتجات مع خلفية", "en": "Products with Background" },
+      "icon": "sicon-list-play",
+      "path": "home.slider-products-with-header",
+      "fields": [
+        { "id": "title", "type": "string", "format": "text", "label": "العنوان" },
+        { "id": "description", "type": "string", "format": "textarea", "label": "الوصف" },
+        { "id": "background", "type": "string", "format": "image", "label": "صورة الخلفية" },
+        { "id": "products", "type": "items", "source": "products", "label": "اختر المنتجات", "multichoice": true }
+      ]
+    },
+    {
+      "key": "brands-section",
+      "title": { "ar": "الماركات التجارية", "en": "Brands" },
+      "icon": "sicon-award-ribbon",
+      "path": "home.brands",
+      "fields": [
+        { "id": "title", "type": "string", "format": "text", "label": "العنوان" },
+        { "id": "brands", "type": "items", "source": "brands", "label": "اختر الماركات", "multichoice": true }
+      ]
+    },
+    {
+      "key": "custom-testimonials",
+      "title": { "ar": "آراء العملاء", "en": "Testimonials" },
+      "icon": "sicon-chat-bubbles",
+      "path": "home.custom-testimonials",
+      "fields": [
+        {
+          "id": "items",
+          "type": "collection",
+          "label": "الآراء",
+          "fields": [
+            { "id": "items.name", "type": "string", "format": "text", "label": "الاسم" },
+            { "id": "items.avatar", "type": "string", "format": "image", "label": "الصورة" },
+            { "id": "items.text", "type": "string", "format": "textarea", "label": "التعليق" },
+            { "id": "items.stars", "type": "number", "format": "integer", "label": "النجوم", "minimum": 1, "maximum": 5 }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "store-features",
+      "title": { "ar": "مميزات المتجر", "en": "Store Features" },
+      "icon": "sicon-check-circle",
+      "path": "home.store-features",
+      "fields": [
+        {
+          "id": "items",
+          "type": "collection",
+          "label": "المميزات",
+          "fields": [
+            { "id": "items.title", "type": "string", "format": "text", "label": "العنوان" },
+            { "id": "items.text", "type": "string", "format": "textarea", "label": "الوصف" },
+            { "id": "items.icon", "type": "string", "format": "icon", "label": "الأيقونة" }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "youtube-video",
+      "title": { "ar": "فيديو يوتيوب", "en": "YouTube Video" },
+      "icon": "sicon-video",
+      "path": "home.youtube",
+      "fields": [
+        { "id": "youtube_id", "type": "string", "format": "text", "label": "معرف الفيديو (YouTube ID)" }
+      ]
+    },
+    {
+      "key": "parallax-banner",
+      "title": { "ar": "بانر بارالاكس", "en": "Parallax Banner" },
+      "icon": "sicon-image",
+      "path": "home.parallax-background",
+      "fields": [
+        { "id": "title", "type": "string", "format": "text", "label": "العنوان" },
+        { "id": "image", "type": "string", "format": "image", "label": "الصورة" },
+        { "id": "url", "type": "string", "format": "text", "label": "الرابط" },
+        { "id": "link_text", "type": "string", "format": "text", "label": "نص الزر" },
+        { "id": "is_opacity", "type": "boolean", "format": "switch", "label": "تعتيم الخلفية", "value": true }
+      ]
+    }
+  ]
+}
